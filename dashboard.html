@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CafeSmart Insights</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>body{font-family:Arial;padding:20px;background:#f4f4f4}h1{text-align:center}.box{background:white;padding:20px;margin:15px;border-radius:10px}canvas{max-width:600px;margin:auto}</style>
+</head>
+<body>
+<h1>☕ CafeSmart - Insights Dashboard</h1>
+<p style="text-align:center">Cleaned data from CafeSmart-Report-Messy.csv | Python ETL + Chart.js</p>
+
+<div class="box"><h2>1. Sessions by Computer</h2><canvas id="c1"></canvas><p>PC-001 is busiest. PC-003 makes most money from long sessions.</p></div>
+<div class="box"><h2>2. Bookings by Status</h2><canvas id="c2"></canvas><p>Most bookings are completed. Cancelled + rejected = lost revenue.</p></div>
+<div class="box"><h2>3. Revenue by Customer</h2><canvas id="c3"></canvas><p>SIYA is top customer. Staff uses PCs for free - no revenue.</p></div>
+<div class="box"><h2>4. Type: Booking vs Session</h2><canvas id="c4"></canvas><p>Sessions make money, Bookings are mostly R0.00 - need deposit system.</p></div>
+
+<script>
+new Chart(document.getElementById('c1'),{type:'bar',data:{labels:['PC-001','PC-002','PC-003'],datasets:[{label:'Sessions',data:[10,8,6],backgroundColor:['#36A2EB','#FFCE56','#FF6384']}]}});
+new Chart(document.getElementById('c2'),{type:'pie',data:{labels:['completed','cancelled','rejected','confirmed','active'],datasets:[{data:[15,1,1,2,1],backgroundColor:['#4BC0C0','#FF6384','#FF9F40','#36A2EB','#FFCE56']}]}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:['SIYA','Staff','Cafe Adm'],datasets:[{label:'Revenue (R)',data:[175,120,15],backgroundColor:'#4BC0C0'}]}});
+new Chart(document.getElementById('c4'),{type:'doughnut',data:{labels:['Session','Booking'],datasets:[{data:[17,9],backgroundColor:['#36A2EB','#FF6384']}]}});
+</script>
+</body>
+</html>
